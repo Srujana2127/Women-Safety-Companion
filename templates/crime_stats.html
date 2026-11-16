@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+
+{% block title %}Crime Analytics & Safety Risk{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold mb-1">
+                <i class="fa-solid fa-chart-line text-danger"></i> Crime Analytics & Risk Assessment
+            </h4>
+            <p class="text-muted fs-7 mb-0">Powered by Python & Pandas Data Processing for Bangalore South Area</p>
+        </div>
+        <span class="badge bg-primary px-3 py-2 fs-8">
+            <i class="fa-solid fa-microchip me-1"></i> Pandas Analytical Engine
+        </span>
+    </div>
+
+    <!-- 1. Real-time Risk Score Calculator (Report Page 14 & 18) -->
+    <div class="card card-custom p-4 mb-4 border-left-rose">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h5 class="fw-bold mb-1 text-dark">
+                    <i class="fa-solid fa-gauge-high text-danger me-2"></i> Safety Risk Score Calculator
+                </h5>
+                <p class="text-muted fs-8 mb-3">
+                    Calculates empirical vulnerability based on your current coordinates, historical incident density, station distance, and time of day.
+                </p>
+                <div class="row g-2">
+                    <div class="col-sm-5">
+                        <label class="form-label fs-8 fw-bold text-muted mb-1">Latitude</label>
+                        <input type="text" id="calcLatInput" class="form-control form-control-sm" value="12.9432" placeholder="12.9432">
+                    </div>
+                    <div class="col-sm-5">
+                        <label class="form-label fs-8 fw-bold text-muted mb-1">Longitude</label>
+                        <input type="text" id="calcLonInput" class="form-control form-control-sm" value="77.5738" placeholder="77.5738">
+                    </div>
+                    <div class="col-sm-2 d-flex align-items-end">
+                        <button type="button" id="calcRiskBtn" class="btn btn-rose btn-sm w-100 fw-bold">
+                            Calculate
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <button type="button" id="useGpsForRiskBtn" class="btn btn-link btn-sm text-decoration-none p-0 fs-8">
+                        <i class="fa-solid fa-location-crosshairs"></i> Use current device GPS
+                    </button>
+                </div>
+            </div>
+
+            <!-- Risk Result Display -->
+            <div class="col-lg-5 text-center mt-3 mt-lg-0 border-start ps-lg-4">
+                <div id="riskScoreResultBox">
+                    <div class="text-muted fs-8 mb-1">Estimated Risk Level</div>
+                    <div class="risk-meter-badge risk-low mb-2" id="riskBadgeEl">Low Risk (28 / 100)</div>
+                    <p class="fs-8 text-secondary mb-1" id="riskAdviceEl">Area has historically low incident reports. Normal situational awareness recommended.</p>
+                    <div class="fs-8 text-muted" id="riskStationEl">Nearest Station: Basavanagudi Police Station</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Pandas Analytical Visualizations (Charts & Hotspots) -->
+    <div class="row g-4 mb-4">
+        <!-- Unsafe Time Analysis Chart -->
+        <div class="col-lg-6">
+            <div class="card card-custom p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0">
+                        <i class="fa-solid fa-clock text-warning me-1"></i> Unsafe Time Windows Analysis
+                    </h6>
+                    <span class="badge bg-light text-dark border fs-8">24-Hour Trend</span>
+                </div>
+                <p class="text-muted fs-8 mb-2">Pandas time series analysis showing hourly incident distribution.</p>
+                <div style="height: 260px;">
+                    <canvas id="unsafeHoursChart"></canvas>
+                </div>
+                <div class="mt-2 pt-2 border-top d-flex justify-content-between fs-8 text-muted">
+                    <span><i class="fa-solid fa-circle-exclamation text-danger"></i> Peak Danger Window: <strong>10 PM - 2 AM</strong></span>
+                    <span>Safest: <strong>6 AM - 12 PM</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crime Category / Windows Chart -->
+        <div class="col-lg-6">
+            <div class="card card-custom p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0">
+                        <i class="fa-solid fa-chart-pie text-info me-1"></i> Incident Windows Breakdown
+                    </h6>
+                    <span class="badge bg-light text-dark border fs-8">Pandas Aggregation</span>
+                </div>
+                <p class="text-muted fs-8 mb-2">Breakdown of incidents across standard time windows.</p>
+                <div style="height: 260px;">
+                    <canvas id="timeWindowChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Top Crime Hotspots (Pandas Grouping) -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="card card-custom p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold mb-0">
+                        <i class="fa-solid fa-fire text-danger me-1"></i> Top Crime Hotspots (Ranked by Risk Weight)
+                    </h6>
+                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger fs-8">Top Areas</span>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle fs-8">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Rank</th>
+                                <th>Area Name</th>
+                                <th>Total Incidents</th>
+                                <th>Risk Score</th>
+                                <th>Primary Threat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for h in hotspots %}
+                                <tr>
+                                    <td><strong>#{{ loop.index }}</strong></td>
+                                    <td><strong class="text-primary">{{ h.AREA }}</strong></td>
+                                    <td><span class="badge bg-secondary">{{ h.TOTAL_INCIDENTS }}</span></td>
+                                    <td>
+                                        <div class="progress" style="height: 6px; width: 80px;">
+                                            <div class="progress-bar bg-danger" style="width: {{ h.RISK_WEIGHT * 1.5 }}%"></div>
+                                        </div>
+                                    </td>
+                                    <td class="text-truncate" style="max-width: 170px;">{{ h.COMMON_CRIME }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crime by Police Station Metrics -->
+        <div class="col-lg-5">
+            <div class="card card-custom p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold mb-0">
+                        <i class="fa-solid fa-shield-halved text-primary me-1"></i> Cases by Police Station
+                    </h6>
+                    <span class="badge bg-light text-dark border fs-8">Jurisdiction</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle fs-8">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Police Station</th>
+                                <th class="text-center">Total</th>
+                                <th class="text-center">High/Crit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in station_stats[:8] %}
+                                <tr>
+                                    <td>{{ s['POLICE STATION'] }}</td>
+                                    <td class="text-center"><span class="badge bg-info text-dark">{{ s.TOTAL_CASES }}</span></td>
+                                    <td class="text-center"><span class="badge bg-danger">{{ s.HIGH_SEVERITY_CASES }}</span></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Keyword Crime Search (Report Page 18: search_crime(kw)) -->
+    <div class="card card-custom p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div>
+                <h6 class="fw-bold mb-1">
+                    <i class="fa-solid fa-magnifying-glass text-secondary me-1"></i> Search Historical Crime Database
+                </h6>
+                <p class="text-muted fs-8 mb-0">Search incidents by keyword, area, crime category, or station (Pandas String Matching)</p>
+            </div>
+            <form action="{{ url_for('crime_stats') }}" method="GET" class="d-flex gap-2">
+                <input type="text" name="q" class="form-control form-control-sm" placeholder="E.g. Stalking, Jayanagar, Bag" value="{{ keyword or '' }}" style="width: 220px;">
+                <button type="submit" class="btn btn-primary btn-sm fw-bold">Search</button>
+                {% if keyword %}
+                    <a href="{{ url_for('crime_stats') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle fs-8">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Date & Time</th>
+                        <th>Area</th>
+                        <th>Type</th>
+                        <th>Severity</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in crimes[:15] %}
+                        <tr>
+                            <td><span class="badge bg-light text-dark border">{{ c['CRIME ID'] }}</span></td>
+                            <td class="text-nowrap">{{ c['DATE'] }} {{ c['TIME'][:5] }}</td>
+                            <td><strong>{{ c['AREA'] }}</strong></td>
+                            <td><span class="badge bg-secondary">{{ c['CRIME TYPE'] }}</span></td>
+                            <td>
+                                {% if c['SEVERITY'] == 'Critical' %}
+                                    <span class="badge bg-danger">Critical</span>
+                                {% elif c['SEVERITY'] == 'High' %}
+                                    <span class="badge bg-warning text-dark">High</span>
+                                {% elif c['SEVERITY'] == 'Medium' %}
+                                    <span class="badge bg-info text-dark">Medium</span>
+                                {% else %}
+                                    <span class="badge bg-light text-dark border">Low</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-secondary">{{ c['DESCRIPTION'] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. Chart.js: Hourly Crime Frequency
+    const hourlyData = {{ time_data.hourly | tojson }};
+    const hoursLabels = hourlyData.map(h => `${h.HOUR}:00`);
+    const hoursCounts = hourlyData.map(h => h.INCIDENT_COUNT);
+
+    const ctxHours = document.getElementById("unsafeHoursChart");
+    if (ctxHours) {
+        new Chart(ctxHours, {
+            type: "line",
+            data: {
+                labels: hoursLabels,
+                datasets: [{
+                    label: "Incidents Count",
+                    data: hoursCounts,
+                    borderColor: "#e63946",
+                    backgroundColor: "rgba(230, 57, 70, 0.15)",
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    }
+
+    // 2. Chart.js: Time Windows Breakdown
+    const windowData = {{ time_data.windows | tojson }};
+    const winLabels = windowData.map(w => w.TIME_WINDOW.split(" [")[0]);
+    const winCounts = windowData.map(w => w.COUNT);
+
+    const ctxWin = document.getElementById("timeWindowChart");
+    if (ctxWin) {
+        new Chart(ctxWin, {
+            type: "doughnut",
+            data: {
+                labels: winLabels,
+                datasets: [{
+                    data: winCounts,
+                    backgroundColor: ["#e63946", "#f4a261", "#2a9d8f", "#457b9d"]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
+
+    // 3. Risk Calculator Handler
+    const calcBtn = document.getElementById("calcRiskBtn");
+    const gpsRiskBtn = document.getElementById("useGpsForRiskBtn");
+
+    async function evaluateRisk(lat, lon) {
+        try {
+            const res = await fetch("/api/crime/risk-score", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ latitude: lat, longitude: lon })
+            });
+            const data = await res.json();
+            
+            const badgeEl = document.getElementById("riskBadgeEl");
+            const adviceEl = document.getElementById("riskAdviceEl");
+            const stationEl = document.getElementById("riskStationEl");
+
+            badgeEl.className = `risk-meter-badge risk-${data.level.toLowerCase()} mb-2`;
+            badgeEl.textContent = `${data.level} Risk (${data.score} / 100)`;
+            adviceEl.textContent = data.advice;
+            stationEl.textContent = `Nearest Station: ${data.nearest_station} (~${data.station_distance_km} km)`;
+        } catch(e) {
+            alert("Calculation failed: " + e.message);
+        }
+    }
+
+    if (calcBtn) {
+        calcBtn.addEventListener("click", () => {
+            const lat = document.getElementById("calcLatInput").value;
+            const lon = document.getElementById("calcLonInput").value;
+            evaluateRisk(lat, lon);
+        });
+    }
+
+    if (gpsRiskBtn) {
+        gpsRiskBtn.addEventListener("click", () => {
+            if (!navigator.geolocation) {
+                alert("Geolocation not supported.");
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(pos => {
+                document.getElementById("calcLatInput").value = pos.coords.latitude.toFixed(4);
+                document.getElementById("calcLonInput").value = pos.coords.longitude.toFixed(4);
+                evaluateRisk(pos.coords.latitude, pos.coords.longitude);
+            });
+        });
+    }
+});
+</script>
+{% endblock %}

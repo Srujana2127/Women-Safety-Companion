@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Emergency Contacts{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold mb-1">
+                <i class="fa-solid fa-address-book text-primary"></i> Emergency Contacts
+            </h4>
+            <p class="text-muted fs-7 mb-0">Manage trusted guardians, friends, and family who receive your instant SOS alerts</p>
+        </div>
+        <button class="btn btn-rose btn-sm fw-bold" data-bs-toggle="modal" data-bs-target="#addContactModal">
+            <i class="fa-solid fa-user-plus me-1"></i> Add New Contact
+        </button>
+    </div>
+
+    <div class="row g-4">
+        <!-- Contact List Table / Cards -->
+        <div class="col-lg-8">
+            <div class="card card-custom p-4">
+                <h6 class="fw-bold mb-3 text-secondary">
+                    <i class="fa-solid fa-users me-1 text-primary"></i> Registered Guardians ({{ contacts|length }})
+                </h6>
+
+                {% if contacts %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light fs-8">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Relationship</th>
+                                    <th>Phone Number</th>
+                                    <th>Email</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="fs-7">
+                                {% for c in contacts %}
+                                    <tr id="contact-row-{{ c.id }}">
+                                        <td>
+                                            <strong>{{ c.name }}</strong>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border">{{ c.relation }}</span>
+                                        </td>
+                                        <td>
+                                            <a href="tel:{{ c.phone }}" class="text-decoration-none text-dark">
+                                                <i class="fa-solid fa-phone text-success me-1"></i> {{ c.phone }}
+                                            </a>
+                                        </td>
+                                        <td>
+                                            {% if c.email %}
+                                                <small class="text-muted"><i class="fa-regular fa-envelope me-1"></i> {{ c.email }}</small>
+                                            {% else %}
+                                                <small class="text-muted">-</small>
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="btn-group btn-group-sm">
+                                                <a href="https://wa.me/{{ c.phone | replace('+', '') | replace(' ', '') }}?text=Emergency%20Alert!%20I%20am%20testing%20my%20Women%20Safety%20Companion%20alert%20channel." target="_blank" class="btn btn-outline-success" title="WhatsApp Ping">
+                                                    <i class="fa-brands fa-whatsapp"></i>
+                                                </a>
+                                                <button class="btn btn-outline-danger" onclick="deleteContact({{ c.id }}, '{{ c.name }}')" title="Delete Contact">
+                                                    <i class="fa-solid fa-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <div class="feature-icon-box amber mx-auto mb-3">
+                            <i class="fa-solid fa-user-shield fa-2x"></i>
+                        </div>
+                        <h5>No Emergency Contacts Saved Yet</h5>
+                        <p class="text-muted fs-8 mb-3">Add at least two trusted contacts (parents, relatives, friends) so they receive your SOS location instantly.</p>
+                        <button class="btn btn-rose" data-bs-toggle="modal" data-bs-target="#addContactModal">
+                            <i class="fa-solid fa-user-plus me-1"></i> Add Contact Now
+                        </button>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right Side: Tips & Guidelines -->
+        <div class="col-lg-4">
+            <div class="card card-custom p-4 mb-3 border-left-rose">
+                <h6 class="fw-bold mb-2 text-dark">
+                    <i class="fa-solid fa-circle-check text-success me-1"></i> Why Add Multiple Contacts?
+                </h6>
+                <p class="fs-8 text-secondary mb-2">In an emergency, immediate accessibility is critical. When you trigger the SOS button:</p>
+                <ul class="fs-8 text-secondary ps-3 mb-0">
+                    <li class="mb-1">Contacts receive your precise GPS coordinates with a Google Maps pin.</li>
+                    <li class="mb-1">All contacts are stored securely in MySQL & CSV backup.</li>
+                    <li class="mb-1">You can test the connection any time using the WhatsApp ping button.</li>
+                </ul>
+            </div>
+
+            <div class="card card-custom p-3 bg-light">
+                <h6 class="fw-bold fs-7 mb-2 text-secondary">
+                    <i class="fa-solid fa-shield-cat text-primary me-1"></i> Official Helplines (Pre-configured)
+                </h6>
+                <div class="d-flex justify-content-between align-items-center mb-1 fs-8">
+                    <span>Police Control Room</span>
+                    <a href="tel:112" class="badge bg-danger text-decoration-none">112</a>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-1 fs-8">
+                    <span>Women Helpline (National)</span>
+                    <a href="tel:1091" class="badge bg-primary text-decoration-none">1091</a>
+                </div>
+                <div class="d-flex justify-content-between align-items-center fs-8">
+                    <span>Bengaluru City Police</span>
+                    <a href="tel:080-22942548" class="badge bg-dark text-decoration-none">080-22942548</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Add New Contact -->
+<div class="modal fade" id="addContactModal" tabindex="-1" aria-labelledby="addContactModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-indigo text-white">
+                <h5 class="modal-title fw-bold" id="addContactModalLabel">
+                    <i class="fa-solid fa-user-plus me-1"></i> Add Emergency Contact
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="contactValidationAlert" class="alert alert-danger d-none fs-8"></div>
+
+                <form id="addContactForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold fs-8 text-secondary">Contact Name *</label>
+                        <input type="text" id="contactNameInput" class="form-control" placeholder="E.g., Mom, Dad, Srujana, Roommate" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold fs-8 text-secondary">Phone Number * (10 Digits or +91 format)</label>
+                        <input type="tel" id="contactPhoneInput" class="form-control" placeholder="+91 9845012345" required>
+                        <div class="form-text fs-8">Standard phone number validation ensures format correctness.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold fs-8 text-secondary">Relationship</label>
+                        <select id="contactRelationInput" class="form-select">
+                            <option value="Mother">Mother</option>
+                            <option value="Father">Father</option>
+                            <option value="Sister">Sister</option>
+                            <option value="Brother">Brother</option>
+                            <option value="Friend / College">Friend / College</option>
+                            <option value="Colleague">Colleague</option>
+                            <option value="Guardian">Guardian</option>
+                            <option value="Spouse">Spouse</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold fs-8 text-secondary">Email Address (Optional)</label>
+                        <input type="email" id="contactEmailInput" class="form-control" placeholder="guardian@example.com">
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" id="saveContactBtn" class="btn btn-rose fw-bold">
+                            <i class="fa-solid fa-floppy-disk me-1"></i> Save Emergency Contact
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("addContactForm");
+    const alertBox = document.getElementById("contactValidationAlert");
+
+    form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+        alertBox.classList.add("d-none");
+
+        const name = document.getElementById("contactNameInput").value.trim();
+        const phone = document.getElementById("contactPhoneInput").value.trim();
+        const relation = document.getElementById("contactRelationInput").value.trim();
+        const email = document.getElementById("contactEmailInput").value.trim();
+
+        // Phone Validation (10 digits or international format)
+        const phoneRegex = /^(\+?\d{1,4}[-.\s]?)?(\(?\d{3}\)?[-.\s]?)?[\d]{7,12}$/;
+        if (!phoneRegex.test(phone.replace(/[\s-]/g, ''))) {
+            alertBox.textContent = "Please enter a valid phone number (e.g., +919845012345 or 9845012345).";
+            alertBox.classList.remove("d-none");
+            return;
+        }
+
+        try {
+            const res = await fetch("/api/contacts/add", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, phone, relation, email })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                location.reload();
+            } else {
+                alertBox.textContent = data.message || data.error || "Failed to add contact.";
+                alertBox.classList.remove("d-none");
+            }
+        } catch(err) {
+            alertBox.textContent = "Server error: " + err.message;
+            alertBox.classList.remove("d-none");
+        }
+    });
+});
+
+async function deleteContact(id, name) {
+    if (!confirm(`Are you sure you want to delete contact "${name}"?`)) return;
+
+    try {
+        const res = await fetch("/api/contacts/delete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: id })
+        });
+        const data = await res.json();
+        if (data.success) {
+            const row = document.getElementById(`contact-row-${id}`);
+            if (row) row.remove();
+        } else {
+            alert("Error: " + data.error);
+        }
+    } catch(e) {
+        alert("Server error: " + e.message);
+    }
+}
+</script>
+{% endblock %}

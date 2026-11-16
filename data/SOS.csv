@@ -1,0 +1,8 @@
+SOS_ID,USERNAME,TIMESTAMP,LOCATION_TEXT,LATITUDE,LONGITUDE,MESSAGE,STATUS
+SOS-1001,srujana,2026-11-16 14:13:38,"Near BMS College Bull Temple Road, Basavanagudi",12.9432,77.5738,"Feeling unsafe, observed two individuals following from bus terminal.",Resolved
+SOS-1002,harshita810,2026-11-16 14:13:38,"Jayanagar 4th Block Complex, Near Metro Pillar 120",12.9298,77.5834,Urgent assistance requested. Street lights are out and auto not available.,Dispatched
+SOS-20261116194507,Anonymous User,2026-11-16 14:15:07,"Bull Temple Road, Basavanagudi",12.9432,77.5738,Immediate assistance requested,Triggered
+SOS-20261116194545,test_user,2026-11-16 14:15:45,Basavanagudi,12.9432,77.5738,,Triggered
+SOS-20261116194707112721,Anonymous User,2026-11-16 14:17:07,"Bull Temple Road, Basavanagudi",12.9432,77.5738,Immediate assistance requested,Triggered
+SOS-20261116194707161495,test_user,2026-11-16 14:17:07,"Test Landmark, Basavanagudi",12.9432,77.5738,Testing SOS unit test,Triggered
+SOS-20261116201824926951,Anonymous User,2026-11-16 14:48:24,yelahanka,13.095373398935704,77.58481875294662,feeling unsafe,Triggered

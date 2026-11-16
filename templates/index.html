@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}Emergency SOS & Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold mb-1">
+                <i class="fa-solid fa-hand-holding-heart text-danger"></i> 
+                Hello, <span class="text-primary">{{ current_user.full_name if current_user and current_user.full_name else session.get('username', 'Guest') }}</span>
+            </h4>
+            <p class="text-muted fs-7 mb-0">Your personal safety shield & rapid response companion</p>
+        </div>
+        <div id="locationStatusText" class="fs-8">
+            <span class="text-muted"><i class="fa-solid fa-spinner fa-spin"></i> Checking location...</span>
+        </div>
+    </div>
+
+    <!-- Main SOS Trigger Centerpiece -->
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="hero-sos-card text-center">
+                <span class="badge bg-danger bg-opacity-75 px-3 py-2 text-uppercase letter-spacing-1 mb-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Emergency Rapid Action
+                </span>
+                <h2 class="fw-bold text-white mb-1">Emergency SOS</h2>
+                <p class="text-white-50 fs-7 mb-3">Pressing the SOS button alerts your registered emergency contacts & local police with your live GPS location</p>
+
+                <!-- Location & Message Inputs (Mirrors Report Page 12 & 19) -->
+                <div class="card bg-white text-dark p-3 mb-4 mx-auto text-start shadow-sm" style="max-width: 620px; border-radius: 12px;">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold fs-8 text-secondary mb-1">
+                            <i class="fa-solid fa-location-dot text-danger"></i> Enter your location or landmark:
+                        </label>
+                        <input type="text" id="sosLocationInput" class="form-control" placeholder="E.g., Near BMS College, Bull Temple Road, Basavanagudi" value="Basavanagudi, Bengaluru">
+                    </div>
+                    <div>
+                        <label class="form-label fw-bold fs-8 text-secondary mb-1">
+                            <i class="fa-solid fa-comment-medical text-primary"></i> Optional Emergency Message / Threat Note:
+                        </label>
+                        <input type="text" id="sosCustomMessage" class="form-control" placeholder="E.g., Feeling unsafe, being followed by strangers, need immediate backup!">
+                    </div>
+                </div>
+
+                <!-- Big Pulsing SOS Button -->
+                <div class="sos-pulse-container">
+                    <button id="sosTriggerBtn" class="sos-main-btn" title="Click to Trigger Emergency SOS">
+                        <span class="sos-text">SOS</span>
+                        <span class="sos-sub">TRIGGER HELP</span>
+                    </button>
+                </div>
+
+                <!-- Immediate Action Buttons -->
+                <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                    <button id="mainSirenBtn" class="btn btn-outline-danger btn-lg px-4 bg-white text-danger fw-bold shadow-sm">
+                        <i class="fa-solid fa-volume-high"></i> Sound Alarm Siren
+                    </button>
+                    <button class="btn btn-warning btn-lg px-4 fw-bold shadow-sm" onclick="triggerFakeCall('Mom')">
+                        <i class="fa-solid fa-phone-volume"></i> Simulate Fake Call
+                    </button>
+                    <a href="tel:112" class="btn btn-danger btn-lg px-4 fw-bold shadow-sm">
+                        <i class="fa-solid fa-phone"></i> Call 112 Police
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Action Grid -->
+            <div class="row g-3 mt-2">
+                <div class="col-md-4">
+                    <div class="card card-custom p-3 h-100">
+                        <div class="feature-icon-box indigo">
+                            <i class="fa-solid fa-building-shield"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1">Nearest Police</h6>
+                        <p class="text-muted fs-8 mb-2">Find police stations in Basavanagudi & South Bangalore.</p>
+                        <a href="{{ url_for('police_stations') }}" class="btn btn-sm btn-outline-primary mt-auto">Find Stations &rarr;</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom p-3 h-100">
+                        <div class="feature-icon-box rose">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1">Crime Hotspots</h6>
+                        <p class="text-muted fs-8 mb-2">Check risk score & unsafe time analysis with Pandas.</p>
+                        <a href="{{ url_for('crime_stats') }}" class="btn btn-sm btn-outline-danger mt-auto">View Analytics &rarr;</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom p-3 h-100">
+                        <div class="feature-icon-box teal">
+                            <i class="fa-solid fa-file-pen"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1">Log Incident</h6>
+                        <p class="text-muted fs-8 mb-2">Record harassment, eve teasing or stalking incidents.</p>
+                        <a href="{{ url_for('incidents') }}" class="btn btn-sm btn-outline-success mt-auto">Log Incident &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Nearest Police Preview & Emergency Contacts -->
+        <div class="col-lg-4">
+            <!-- Nearest Station Card -->
+            <div class="card card-custom p-3 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0 text-dark">
+                        <i class="fa-solid fa-compass text-danger me-1"></i> Nearest Police Station
+                    </h6>
+                    <a href="{{ url_for('police_stations') }}" class="fs-8 text-decoration-none">All Stations &rarr;</a>
+                </div>
+                <div id="nearestPoliceCard" class="py-2">
+                    <div class="text-muted fs-8"><i class="fa-solid fa-spinner fa-spin"></i> Locating closest station...</div>
+                </div>
+            </div>
+
+            <!-- Emergency Contacts List Card -->
+            <div class="card card-custom p-3 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold mb-0 text-dark">
+                        <i class="fa-solid fa-users text-primary me-1"></i> Emergency Contacts
+                    </h6>
+                    <a href="{{ url_for('contacts') }}" class="btn btn-sm btn-outline-primary fs-8">
+                        <i class="fa-solid fa-plus"></i> Add
+                    </a>
+                </div>
+                {% if contacts %}
+                    <div class="list-group list-group-flush fs-7">
+                        {% for c in contacts[:4] %}
+                            <div class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ c.name }}</strong>
+                                    <span class="badge bg-light text-secondary border ms-1 fs-8">{{ c.relation }}</span>
+                                    <small class="d-block text-muted">{{ c.phone }}</small>
+                                </div>
+                                <div class="d-flex gap-1">
+                                    <a href="tel:{{ c.phone }}" class="btn btn-sm btn-success py-1 px-2" title="Call">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </a>
+                                    <a href="https://wa.me/{{ c.phone | replace('+', '') | replace(' ', '') }}?text=Emergency%20Alert!%20Please%20contact%20me%20immediately." target="_blank" class="btn btn-sm btn-outline-success py-1 px-2" title="WhatsApp">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning fs-8 mb-2">
+                        <i class="fa-solid fa-circle-exclamation"></i> No emergency contacts added yet.
+                    </div>
+                    <a href="{{ url_for('contacts') }}" class="btn btn-sm btn-rose w-100">Add First Emergency Contact</a>
+                {% endif %}
+            </div>
+
+            <!-- Quick Safety Advice Card -->
+            <div class="card card-custom p-3 border-left-rose">
+                <h6 class="fw-bold mb-2 text-dark">
+                    <i class="fa-solid fa-shield-virus text-danger me-1"></i> Quick Safety Checklist
+                </h6>
+                <ul class="fs-8 text-secondary ps-3 mb-0">
+                    <li class="mb-1">Keep GPS location enabled on your phone.</li>
+                    <li class="mb-1">Stay along main streets and commercial avenues after 8 PM.</li>
+                    <li class="mb-1">Use the <strong>Fake Call</strong> tool if you feel someone is following you.</li>
+                    <li>Dial <strong>112</strong> or activate SOS immediately if in danger.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: SOS Dispatched Successfully (Mirrors Report Page 19) -->
+<div class="modal fade" id="sosDispatchedModal" tabindex="-1" aria-labelledby="sosModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title fw-bold" id="sosModalLabel">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Emergency SOS Dispatched!
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="alert alert-success d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-circle-check fa-2x me-3"></i>
+                    <div>
+                        <strong>SOS Triggered Successfully!</strong>
+                        <div class="fs-8">Alert logged to database and CSV with alert ID: <span id="modalSosCode" class="fw-bold"></span></div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fs-8 fw-bold text-muted mb-1">Generated Emergency Message:</label>
+                    <textarea id="modalSosText" class="form-control fs-7 bg-light" rows="5" readonly></textarea>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <button class="btn btn-outline-secondary btn-sm" onclick="copyAlertText()">
+                        <i class="fa-regular fa-copy"></i> Copy Message
+                    </button>
+                    <span class="fs-8 text-muted align-self-center">Time: <span id="modalSosTime"></span></span>
+                </div>
+
+                <h6 class="fw-bold fs-7 mb-2">Immediate Dispatch Links:</h6>
+                <div class="d-grid gap-2">
+                    <a id="modalWhatsappLink" href="#" target="_blank" class="btn btn-success fw-bold">
+                        <i class="fa-brands fa-whatsapp me-2"></i> Send to Contacts via WhatsApp
+                    </a>
+                    <a id="modalSmsLink" href="#" class="btn btn-primary fw-bold">
+                        <i class="fa-solid fa-comment-sms me-2"></i> Send via SMS Quick Link
+                    </a>
+                    <a href="tel:112" class="btn btn-danger fw-bold">
+                        <i class="fa-solid fa-phone me-2"></i> Direct Call Emergency 112
+                    </a>
+                </div>
+            </div>
+            <div class="modal-footer bg-light py-2">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Incident Logging{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold mb-1">
+                <i class="fa-solid fa-file-pen text-success"></i> Incident Logging & Safety Journal
+            </h4>
+            <p class="text-muted fs-7 mb-0">Record safety encounters, eve-teasing, harassment, or suspicious behavior for official documentation</p>
+        </div>
+        <span class="badge bg-light text-dark border px-3 py-2 fs-8">
+            <i class="fa-solid fa-database me-1 text-primary"></i> Stored in MySQL & CSV
+        </span>
+    </div>
+
+    <div class="row g-4">
+        <!-- Incident Entry Form (Directly mirrors Report Page 8 & 10) -->
+        <div class="col-lg-5">
+            <div class="card card-custom p-4 shadow-sm">
+                <h5 class="fw-bold mb-3 text-dark">
+                    <i class="fa-solid fa-pen-to-square text-primary me-1"></i> Log New Incident
+                </h5>
+
+                <form action="{{ url_for('incidents') }}" method="POST">
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fs-8 fw-bold text-secondary mb-1">Date</label>
+                            <input type="date" name="incident_date" id="incDateInput" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fs-8 fw-bold text-secondary mb-1">Time</label>
+                            <input type="time" name="incident_time" id="incTimeInput" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fs-8 fw-bold text-secondary mb-1">Location / Area *</label>
+                        <input type="text" name="area" class="form-control" placeholder="E.g., Basavanagudi Gandhi Bazaar, Near BMSCE" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fs-8 fw-bold text-secondary mb-1">Incident Category *</label>
+                        <select name="crime_type" class="form-select" required>
+                            <option value="Street Harassment / Eve Teasing">Street Harassment / Eve Teasing</option>
+                            <option value="Stalking">Stalking / Unwanted Following</option>
+                            <option value="Chain Snatching / Robbery">Chain Snatching / Theft</option>
+                            <option value="Assault / Molestation Attempt">Assault / Physical Intimidation</option>
+                            <option value="Cyber Harassment & Threat">Cyber Harassment & Digital Threat</option>
+                            <option value="Suspicious Following">Suspicious Vehicle or Group Loitering</option>
+                            <option value="Other Safety Concern">Other Safety Concern</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fs-8 fw-bold text-secondary mb-1">Severity Level</label>
+                        <select name="severity" class="form-select">
+                            <option value="Low">Low (Verbal annoyance, isolated comment)</option>
+                            <option value="Medium" selected>Medium (Persistent following, intimidation)</option>
+                            <option value="High">High (Direct threats, physical proximity)</option>
+                            <option value="Critical">Critical (Immediate physical encounter/violence)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fs-8 fw-bold text-secondary mb-1">Description / Observations *</label>
+                        <textarea name="description" class="form-control" rows="4" placeholder="Describe the individual(s), vehicle registration if noted, clothes, exact landmark, and what transpired..." required></textarea>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-rose fw-bold py-2">
+                            <i class="fa-solid fa-floppy-disk me-1"></i> Save & Record Incident
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Incident History Table -->
+        <div class="col-lg-7">
+            <div class="card card-custom p-4 shadow-sm h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0 text-dark">
+                        <i class="fa-solid fa-clock-rotate-left text-secondary me-1"></i> Recorded Logs
+                    </h5>
+                    <span class="badge bg-secondary">{{ incidents|length }} Records</span>
+                </div>
+
+                {% if incidents %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle fs-8">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date / Time</th>
+                                    <th>Area</th>
+                                    <th>Type</th>
+                                    <th>Severity</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for inc in incidents %}
+                                    <tr>
+                                        <td class="text-nowrap">
+                                            <strong>{{ inc.incident_date }}</strong><br>
+                                            <small class="text-muted">{{ inc.incident_time[:5] }}</small>
+                                        </td>
+                                        <td><strong>{{ inc.area }}</strong></td>
+                                        <td><span class="badge bg-light text-dark border">{{ inc.crime_type }}</span></td>
+                                        <td>
+                                            {% if inc.severity == 'Critical' %}
+                                                <span class="badge bg-danger">Critical</span>
+                                            {% elif inc.severity == 'High' %}
+                                                <span class="badge bg-warning text-dark">High</span>
+                                            {% elif inc.severity == 'Medium' %}
+                                                <span class="badge bg-info text-dark">Medium</span>
+                                            {% else %}
+                                                <span class="badge bg-light text-dark border">Low</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-secondary" style="max-width: 200px;">{{ inc.description }}</td>
+                                        <td>
+                                            <span class="badge bg-success bg-opacity-75">{{ inc.status }}</span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fa-regular fa-folder-open fa-3x text-muted mb-3"></i>
+                        <h6>No Incidents Logged</h6>
+                        <p class="text-muted fs-8">Your incident journal is empty. All saved logs are maintained in structured CSV & MySQL records for easy police referencing.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Auto-fill current date and time (Report Page 8 requirement)
+    const now = new Date();
+    const dateInput = document.getElementById("incDateInput");
+    const timeInput = document.getElementById("incTimeInput");
+
+    if (dateInput && !dateInput.value) {
+        dateInput.value = now.toISOString().split('T')[0];
+    }
+    if (timeInput && !timeInput.value) {
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        timeInput.value = `${hours}:${minutes}`;
+    }
+});
+</script>
+{% endblock %}

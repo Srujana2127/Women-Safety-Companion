@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Login & Registration{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            
+            <div class="card card-custom shadow-lg overflow-hidden border-0">
+                <!-- Header Tabs -->
+                <div class="card-header bg-indigo p-0">
+                    <ul class="nav nav-tabs nav-fill border-0" id="authTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active py-3 text-white fw-bold" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-panel" type="button" role="tab">
+                                <i class="fa-solid fa-arrow-right-to-bracket me-1"></i> Sign In
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link py-3 text-white fw-bold" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-panel" type="button" role="tab">
+                                <i class="fa-solid fa-user-plus me-1"></i> Register New User
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <div class="tab-content" id="authTabContent">
+                        
+                        <!-- 1. LOGIN TAB (Mirrors Report Page 16) -->
+                        <div class="tab-pane fade show active" id="login-panel" role="tabpanel">
+                            <div class="text-center mb-4">
+                                <div class="feature-icon-box indigo mx-auto mb-2">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <h3 class="fw-bold mb-1">User Login</h3>
+                                <p class="text-muted fs-8">Access your Women Safety Companion dashboard</p>
+                            </div>
+
+                            <form action="{{ url_for('login') }}" method="POST">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold fs-8 text-secondary">Username</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light"><i class="fa-solid fa-user text-muted"></i></span>
+                                        <input type="text" name="username" class="form-control" placeholder="Enter username (e.g., srujana, harshita810)" required value="{{ username or '' }}">
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold fs-8 text-secondary">Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light"><i class="fa-solid fa-key text-muted"></i></span>
+                                        <input type="password" name="password" class="form-control" placeholder="Enter password (e.g. admin123)" required>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid mb-3">
+                                    <button type="submit" class="btn btn-rose btn-lg fw-bold">
+                                        <i class="fa-solid fa-right-to-bracket me-2"></i> Sign In
+                                    </button>
+                                </div>
+
+                                <div class="text-center mt-3 p-2 bg-light rounded fs-8 text-muted">
+                                    <i class="fa-solid fa-circle-info"></i> Demo credentials: 
+                                    <strong>srujana</strong> / <strong>admin123</strong> or <strong>harshita810</strong> / <strong>admin123</strong>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- 2. REGISTER TAB (Mirrors Report Page 16) -->
+                        <div class="tab-pane fade" id="register-panel" role="tabpanel">
+                            <div class="text-center mb-4">
+                                <div class="feature-icon-box rose mx-auto mb-2">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                                <h3 class="fw-bold mb-1">Register Profile</h3>
+                                <p class="text-muted fs-8">Create your protected safety account</p>
+                            </div>
+
+                            <form action="{{ url_for('register') }}" method="POST">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold fs-8 text-secondary">Username *</label>
+                                        <input type="text" name="username" class="form-control" placeholder="Choose a username" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold fs-8 text-secondary">Password *</label>
+                                        <input type="password" name="password" class="form-control" placeholder="Create a secure password" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label fw-bold fs-8 text-secondary">Full Name</label>
+                                    <input type="text" name="full_name" class="form-control" placeholder="E.g., G. Srujana">
+                                </div>
+
+                                <div class="row g-2 mb-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold fs-8 text-secondary">Phone Number</label>
+                                        <input type="tel" name="phone" class="form-control" placeholder="+91 98XXXXXXXX">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold fs-8 text-secondary">Blood Group</label>
+                                        <select name="blood_group" class="form-select">
+                                            <option value="">Select (Optional)</option>
+                                            <option value="A+">A+</option>
+                                            <option value="A-">A-</option>
+                                            <option value="B+">B+</option>
+                                            <option value="B-">B-</option>
+                                            <option value="O+">O+</option>
+                                            <option value="O-">O-</option>
+                                            <option value="AB+">AB+</option>
+                                            <option value="AB-">AB-</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label fw-bold fs-8 text-secondary">Email</label>
+                                    <input type="email" name="email" class="form-control" placeholder="user@example.com">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold fs-8 text-secondary">Residential Area / Address</label>
+                                    <textarea name="address" class="form-control" rows="2" placeholder="Basavanagudi, Bengaluru"></textarea>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                        <i class="fa-solid fa-user-plus me-2"></i> Complete Registration
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

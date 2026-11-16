@@ -1,0 +1,131 @@
+CRIME ID,CRIME TYPE,AREA,POLICE STATION,DATE,TIME,SEVERITY,LATITUDE,LONGITUDE,DESCRIPTION
+CR-2026001,Street Harassment / Eve Teasing,Siddapura,Siddapura Police Station,2026-03-13,14:14:00,Low,12.94031,77.59347,Motorcycle rider following pedestrian along poorly lit lane in Siddapura.
+CR-2026002,Cyber Harassment & Threat,VV Puram,VV Puram Police Station,2026-04-30,01:13:00,Medium,12.95157,77.56837,Verbal threats and intimidating behavior near metro station exit in VV Puram.
+CR-2026003,Suspicious Following,Tilaknagar,Tilaknagar Police Station,2026-10-29,17:28:00,High,12.92339,77.60367,Bike-borne individuals snatching handbag near isolated alleyway in Tilaknagar.
+CR-2026004,Assault / Molestation Attempt,Tilaknagar,Tilaknagar Police Station,2026-06-22,09:48:00,Medium,12.92093,77.59682,Suspicious group loitering in poorly lit parking area in Tilaknagar.
+CR-2026005,Cyber Harassment & Threat,Banashankari,Banashankari Police Station,2026-10-02,02:29:00,Medium,12.90975,77.57941,Individual persistently following female student after evening classes in Banashankari.
+CR-2026006,Chain Snatching / Robbery,Girinagar,Girinagar Police Station,2026-07-05,19:55:00,High,12.93988,77.54136,Unidentified person making offensive comments near bus stop in Girinagar.
+CR-2026007,Stalking,Siddapura,Siddapura Police Station,2026-04-30,23:54:00,High,12.94213,77.58932,Attempted bag-snatching near market intersection at dusk in Siddapura.
+CR-2026008,Domestic Incident Alert,Siddapura,Siddapura Police Station,2026-05-17,16:13:00,Medium,12.93983,77.59357,Individual persistently following female student after evening classes in Siddapura.
+CR-2026009,Suspicious Following,Wilson Garden,Wilson Garden Police Station,2026-08-25,20:10:00,Low,12.94431,77.60185,Motorcycle rider following pedestrian along poorly lit lane in Wilson Garden.
+CR-2026010,Suspicious Following,Shankarapuram,Shankarapuram Police Station,2026-04-28,20:03:00,Medium,12.95651,77.57227,Aggressive eve-teasing reported by college commuters in Shankarapuram.
+CR-2026011,Street Harassment / Eve Teasing,Jayanagar,Jayanagar Police Station,2026-06-11,22:56:00,Low,12.92578,77.58339,Attempted bag-snatching near market intersection at dusk in Jayanagar.
+CR-2026012,Chain Snatching / Robbery,Hanumanthnagar,Hanumanthnagar Police Station,2026-05-15,20:34:00,Low,12.94066,77.5572,Inappropriate conduct reported inside shared transit point in Hanumanthnagar.
+CR-2026013,Chain Snatching / Robbery,JP Nagar,JP Nagar Police Station,2026-09-10,23:32:00,Low,12.90057,77.57916,Individual persistently following female student after evening classes in JP Nagar.
+CR-2026014,Suspicious Following,Hanumanthnagar,Hanumanthnagar Police Station,2026-02-02,19:38:00,Low,12.93559,77.55954,Attempted bag-snatching near market intersection at dusk in Hanumanthnagar.
+CR-2026015,Chain Snatching / Robbery,Girinagar,Girinagar Police Station,2026-02-28,21:00:00,Critical,12.94134,77.53902,Harassing phone calls and unauthorized photo sharing in Girinagar.
+CR-2026016,Suspicious Following,Kumaraswamy Layout,Kumaraswamy Layout Police Station,2026-08-21,14:10:00,Medium,12.89805,77.56211,Harassing phone calls and unauthorized photo sharing in Kumaraswamy Layout.
+CR-2026017,Domestic Incident Alert,Girinagar,Girinagar Police Station,2026-06-02,22:55:00,Low,12.94358,77.53861,Verbal threats and intimidating behavior near metro station exit in Girinagar.
+CR-2026018,Chain Snatching / Robbery,Hanumanthnagar,Hanumanthnagar Police Station,2026-09-29,18:49:00,High,12.94306,77.55959,Attempted bag-snatching near market intersection at dusk in Hanumanthnagar.
+CR-2026019,Street Harassment / Eve Teasing,Basavanagudi,Basavanagudi Police Station,2026-06-07,21:53:00,Critical,12.93955,77.57017,Inappropriate conduct reported inside shared transit point in Basavanagudi.
+CR-2026020,Street Harassment / Eve Teasing,VV Puram,VV Puram Police Station,2026-09-30,20:48:00,High,12.95522,77.5698,Attempted bag-snatching near market intersection at dusk in VV Puram.
+CR-2026021,Stalking,Girinagar,Girinagar Police Station,2026-04-19,21:27:00,Medium,12.9448,77.54207,Verbal threats and intimidating behavior near metro station exit in Girinagar.
+CR-2026022,Chain Snatching / Robbery,Tilaknagar,Tilaknagar Police Station,2026-08-13,19:23:00,Medium,12.93209,77.59782,Verbal threats and intimidating behavior near metro station exit in Tilaknagar.
+CR-2026023,Street Harassment / Eve Teasing,Shankarapuram,Shankarapuram Police Station,2026-10-29,19:14:00,Medium,12.94808,77.56199,Unidentified person making offensive comments near bus stop in Shankarapuram.
+CR-2026024,Street Harassment / Eve Teasing,Shankarapuram,Shankarapuram Police Station,2026-09-21,21:04:00,Critical,12.94833,77.57037,Verbal threats and intimidating behavior near metro station exit in Shankarapuram.
+CR-2026025,Stalking,Girinagar,Girinagar Police Station,2026-08-31,21:36:00,High,12.9352,77.53812,Aggressive eve-teasing reported by college commuters in Girinagar.
+CR-2026026,Street Harassment / Eve Teasing,Shankarapuram,Shankarapuram Police Station,2026-07-30,17:27:00,Low,12.95154,77.57121,Individual persistently following female student after evening classes in Shankarapuram.
+CR-2026027,Assault / Molestation Attempt,Basavanagudi,Basavanagudi Police Station,2026-05-08,20:06:00,High,12.93888,77.57431,Bike-borne individuals snatching handbag near isolated alleyway in Basavanagudi.
+CR-2026028,Stalking,JP Nagar,JP Nagar Police Station,2026-02-08,13:59:00,Medium,12.9055,77.59056,Motorcycle rider following pedestrian along poorly lit lane in JP Nagar.
+CR-2026029,Street Harassment / Eve Teasing,VV Puram,VV Puram Police Station,2026-02-17,18:00:00,High,12.95747,77.57988,Bike-borne individuals snatching handbag near isolated alleyway in VV Puram.
+CR-2026030,Assault / Molestation Attempt,JP Nagar,JP Nagar Police Station,2026-01-31,21:57:00,Medium,12.9016,77.57853,Aggressive eve-teasing reported by college commuters in JP Nagar.
+CR-2026031,Domestic Incident Alert,Jayanagar,Jayanagar Police Station,2026-10-12,14:44:00,High,12.93207,77.58321,Verbal threats and intimidating behavior near metro station exit in Jayanagar.
+CR-2026032,Stalking,Jayanagar,Jayanagar Police Station,2026-02-01,18:34:00,Critical,12.93327,77.5772,Inappropriate conduct reported inside shared transit point in Jayanagar.
+CR-2026033,Cyber Harassment & Threat,Chamarajpet,Chamarajpet Police Station,2026-09-18,18:03:00,Critical,12.95432,77.5617,Inappropriate conduct reported inside shared transit point in Chamarajpet.
+CR-2026034,Suspicious Following,VV Puram,VV Puram Police Station,2026-10-19,16:56:00,High,12.94795,77.57632,Inappropriate conduct reported inside shared transit point in VV Puram.
+CR-2026035,Assault / Molestation Attempt,VV Puram,VV Puram Police Station,2026-05-14,18:20:00,High,12.94736,77.57803,Verbal threats and intimidating behavior near metro station exit in VV Puram.
+CR-2026036,Assault / Molestation Attempt,Jayanagar,Jayanagar Police Station,2026-06-11,19:29:00,Low,12.93581,77.5895,Unidentified person making offensive comments near bus stop in Jayanagar.
+CR-2026037,Cyber Harassment & Threat,Chamarajpet,Chamarajpet Police Station,2026-10-03,23:04:00,Critical,12.95618,77.56281,Suspicious group loitering in poorly lit parking area in Chamarajpet.
+CR-2026038,Stalking,VV Puram,VV Puram Police Station,2026-10-06,09:53:00,Medium,12.95435,77.57656,Motorcycle rider following pedestrian along poorly lit lane in VV Puram.
+CR-2026039,Suspicious Following,Basavanagudi,Basavanagudi Police Station,2026-02-23,14:42:00,High,12.94935,77.56868,Individual persistently following female student after evening classes in Basavanagudi.
+CR-2026040,Suspicious Following,VV Puram,VV Puram Police Station,2026-04-18,14:38:00,Medium,12.95455,77.57085,Harassing phone calls and unauthorized photo sharing in VV Puram.
+CR-2026041,Assault / Molestation Attempt,Girinagar,Girinagar Police Station,2026-02-17,22:03:00,Medium,12.94068,77.54311,Unidentified person making offensive comments near bus stop in Girinagar.
+CR-2026042,Chain Snatching / Robbery,Basavanagudi,Basavanagudi Police Station,2026-03-24,19:16:00,High,12.94658,77.57452,Aggressive eve-teasing reported by college commuters in Basavanagudi.
+CR-2026043,Street Harassment / Eve Teasing,Girinagar,Girinagar Police Station,2026-03-18,22:44:00,Low,12.93944,77.54318,Inappropriate conduct reported inside shared transit point in Girinagar.
+CR-2026044,Stalking,Girinagar,Girinagar Police Station,2026-01-21,02:23:00,Medium,12.94438,77.53444,Verbal threats and intimidating behavior near metro station exit in Girinagar.
+CR-2026045,Street Harassment / Eve Teasing,Siddapura,Siddapura Police Station,2026-07-28,18:55:00,Medium,12.94363,77.59449,Verbal threats and intimidating behavior near metro station exit in Siddapura.
+CR-2026046,Domestic Incident Alert,Hanumanthnagar,Hanumanthnagar Police Station,2026-04-02,21:01:00,High,12.94051,77.55585,Aggressive eve-teasing reported by college commuters in Hanumanthnagar.
+CR-2026047,Suspicious Following,Kumaraswamy Layout,Kumaraswamy Layout Police Station,2026-03-23,20:17:00,High,12.90902,77.55351,Unidentified person making offensive comments near bus stop in Kumaraswamy Layout.
+CR-2026048,Stalking,Chamarajpet,Chamarajpet Police Station,2026-06-06,22:22:00,Low,12.96469,77.5713,Verbal threats and intimidating behavior near metro station exit in Chamarajpet.
+CR-2026049,Suspicious Following,Basavanagudi,Basavanagudi Police Station,2026-02-05,15:55:00,Low,12.94974,77.57071,Motorcycle rider following pedestrian along poorly lit lane in Basavanagudi.
+CR-2026050,Suspicious Following,JP Nagar,JP Nagar Police Station,2026-03-01,18:01:00,Critical,12.91158,77.58216,Inappropriate conduct reported inside shared transit point in JP Nagar.
+CR-2026051,Street Harassment / Eve Teasing,Jayanagar,Jayanagar Police Station,2026-06-10,17:46:00,Low,12.92891,77.59018,Individual persistently following female student after evening classes in Jayanagar.
+CR-2026052,Cyber Harassment & Threat,JP Nagar,JP Nagar Police Station,2026-01-01,02:27:00,Low,12.90658,77.58979,Verbal threats and intimidating behavior near metro station exit in JP Nagar.
+CR-2026053,Assault / Molestation Attempt,Banashankari,Banashankari Police Station,2026-06-10,19:21:00,Low,12.91729,77.56824,Harassing phone calls and unauthorized photo sharing in Banashankari.
+CR-2026054,Chain Snatching / Robbery,Girinagar,Girinagar Police Station,2026-06-01,15:44:00,High,12.93956,77.53419,Aggressive eve-teasing reported by college commuters in Girinagar.
+CR-2026055,Suspicious Following,Siddapura,Siddapura Police Station,2026-07-27,19:19:00,Critical,12.93767,77.58401,Harassing phone calls and unauthorized photo sharing in Siddapura.
+CR-2026056,Assault / Molestation Attempt,Shankarapuram,Shankarapuram Police Station,2026-08-27,19:20:00,High,12.95119,77.57046,Motorcycle rider following pedestrian along poorly lit lane in Shankarapuram.
+CR-2026057,Domestic Incident Alert,Chamarajpet,Chamarajpet Police Station,2026-02-13,20:10:00,Critical,12.95717,77.56839,Inappropriate conduct reported inside shared transit point in Chamarajpet.
+CR-2026058,Street Harassment / Eve Teasing,Banashankari,Banashankari Police Station,2026-06-08,20:43:00,High,12.91114,77.56929,Unidentified person making offensive comments near bus stop in Banashankari.
+CR-2026059,Stalking,Basavanagudi,Basavanagudi Police Station,2026-02-07,19:49:00,Critical,12.94258,77.57921,Inappropriate conduct reported inside shared transit point in Basavanagudi.
+CR-2026060,Suspicious Following,Shankarapuram,Shankarapuram Police Station,2026-03-17,18:15:00,High,12.95418,77.56108,Individual persistently following female student after evening classes in Shankarapuram.
+CR-2026061,Assault / Molestation Attempt,Kumaraswamy Layout,Kumaraswamy Layout Police Station,2026-09-23,20:44:00,Low,12.9045,77.5598,Individual persistently following female student after evening classes in Kumaraswamy Layout.
+CR-2026062,Stalking,Chamarajpet,Chamarajpet Police Station,2026-11-01,19:35:00,High,12.95764,77.56967,Attempted bag-snatching near market intersection at dusk in Chamarajpet.
+CR-2026063,Domestic Incident Alert,Wilson Garden,Wilson Garden Police Station,2026-10-08,18:53:00,High,12.94524,77.59023,Attempted bag-snatching near market intersection at dusk in Wilson Garden.
+CR-2026064,Chain Snatching / Robbery,Chamarajpet,Chamarajpet Police Station,2026-09-24,21:17:00,High,12.95998,77.56245,Attempted bag-snatching near market intersection at dusk in Chamarajpet.
+CR-2026065,Suspicious Following,VV Puram,VV Puram Police Station,2026-10-04,13:20:00,Medium,12.94563,77.57011,Aggressive eve-teasing reported by college commuters in VV Puram.
+CR-2026066,Stalking,Tilaknagar,Tilaknagar Police Station,2026-06-19,04:26:00,High,12.9271,77.59732,Verbal threats and intimidating behavior near metro station exit in Tilaknagar.
+CR-2026067,Assault / Molestation Attempt,JP Nagar,JP Nagar Police Station,2026-01-11,18:44:00,Critical,12.91129,77.58922,Aggressive eve-teasing reported by college commuters in JP Nagar.
+CR-2026068,Street Harassment / Eve Teasing,Chamarajpet,Chamarajpet Police Station,2026-08-03,14:24:00,Critical,12.96074,77.56938,Inappropriate conduct reported inside shared transit point in Chamarajpet.
+CR-2026069,Assault / Molestation Attempt,Shankarapuram,Shankarapuram Police Station,2026-07-19,17:01:00,Low,12.94971,77.57051,Aggressive eve-teasing reported by college commuters in Shankarapuram.
+CR-2026070,Stalking,Tilaknagar,Tilaknagar Police Station,2026-10-01,22:39:00,High,12.91988,77.59702,Inappropriate conduct reported inside shared transit point in Tilaknagar.
+CR-2026071,Street Harassment / Eve Teasing,Siddapura,Siddapura Police Station,2026-08-25,17:55:00,Low,12.93254,77.58764,Suspicious group loitering in poorly lit parking area in Siddapura.
+CR-2026072,Assault / Molestation Attempt,Shankarapuram,Shankarapuram Police Station,2026-05-23,20:24:00,Medium,12.95553,77.57265,Harassing phone calls and unauthorized photo sharing in Shankarapuram.
+CR-2026073,Assault / Molestation Attempt,VV Puram,VV Puram Police Station,2026-04-25,18:22:00,Low,12.9536,77.57894,Unidentified person making offensive comments near bus stop in VV Puram.
+CR-2026074,Street Harassment / Eve Teasing,Kumaraswamy Layout,Kumaraswamy Layout Police Station,2026-03-20,11:01:00,Critical,12.90134,77.55863,Individual persistently following female student after evening classes in Kumaraswamy Layout.
+CR-2026075,Stalking,Wilson Garden,Wilson Garden Police Station,2026-03-27,13:23:00,Medium,12.94748,77.60149,Individual persistently following female student after evening classes in Wilson Garden.
+CR-2026076,Domestic Incident Alert,Kumaraswamy Layout,Kumaraswamy Layout Police Station,2026-01-14,15:37:00,Low,12.911,77.56006,Aggressive eve-teasing reported by college commuters in Kumaraswamy Layout.
+CR-2026077,Suspicious Following,JP Nagar,JP Nagar Police Station,2026-05-05,19:53:00,Low,12.90073,77.58931,Inappropriate conduct reported inside shared transit point in JP Nagar.
+CR-2026078,Street Harassment / Eve Teasing,Kumaraswamy Layout,Kumaraswamy Layout Police Station,2026-06-27,18:02:00,High,12.90546,77.56126,Individual persistently following female student after evening classes in Kumaraswamy Layout.
+CR-2026079,Suspicious Following,Girinagar,Girinagar Police Station,2026-09-08,21:52:00,Medium,12.93328,77.54495,Attempted bag-snatching near market intersection at dusk in Girinagar.
+CR-2026080,Stalking,Tilaknagar,Tilaknagar Police Station,2026-05-19,20:41:00,Medium,12.92812,77.60437,Attempted bag-snatching near market intersection at dusk in Tilaknagar.
+CR-2026081,Assault / Molestation Attempt,Chamarajpet,Chamarajpet Police Station,2026-05-06,19:20:00,High,12.96483,77.56031,Attempted bag-snatching near market intersection at dusk in Chamarajpet.
+CR-2026082,Domestic Incident Alert,Shankarapuram,Shankarapuram Police Station,2026-06-22,19:24:00,Medium,12.9454,77.57291,Bike-borne individuals snatching handbag near isolated alleyway in Shankarapuram.
+CR-2026083,Stalking,Chamarajpet,Chamarajpet Police Station,2026-11-02,13:17:00,Medium,12.96302,77.56297,Unidentified person making offensive comments near bus stop in Chamarajpet.
+CR-2026084,Stalking,Girinagar,Girinagar Police Station,2026-10-12,20:31:00,Low,12.94241,77.54117,Attempted bag-snatching near market intersection at dusk in Girinagar.
+CR-2026085,Domestic Incident Alert,Chamarajpet,Chamarajpet Police Station,2026-05-05,14:25:00,Low,12.95749,77.56724,Attempted bag-snatching near market intersection at dusk in Chamarajpet.
+CR-2026086,Cyber Harassment & Threat,Girinagar,Girinagar Police Station,2026-06-19,23:35:00,Medium,12.93673,77.53785,Harassing phone calls and unauthorized photo sharing in Girinagar.
+CR-2026087,Stalking,Jayanagar,Jayanagar Police Station,2026-10-02,11:07:00,Low,12.93611,77.58606,Verbal threats and intimidating behavior near metro station exit in Jayanagar.
+CR-2026088,Suspicious Following,Shankarapuram,Shankarapuram Police Station,2026-09-26,20:48:00,Medium,12.95336,77.57473,Verbal threats and intimidating behavior near metro station exit in Shankarapuram.
+CR-2026089,Stalking,Jayanagar,Jayanagar Police Station,2026-10-01,14:45:00,Medium,12.92457,77.57704,Unidentified person making offensive comments near bus stop in Jayanagar.
+CR-2026090,Chain Snatching / Robbery,Girinagar,Girinagar Police Station,2026-09-09,08:55:00,High,12.93324,77.53167,Harassing phone calls and unauthorized photo sharing in Girinagar.
+CR-2026091,Assault / Molestation Attempt,Chamarajpet,Chamarajpet Police Station,2026-05-10,10:03:00,Medium,12.96637,77.56579,Individual persistently following female student after evening classes in Chamarajpet.
+CR-2026092,Assault / Molestation Attempt,JP Nagar,JP Nagar Police Station,2026-03-19,19:03:00,Low,12.90139,77.58638,Harassing phone calls and unauthorized photo sharing in JP Nagar.
+CR-2026093,Stalking,VV Puram,VV Puram Police Station,2026-11-02,20:38:00,Low,12.95557,77.57116,Motorcycle rider following pedestrian along poorly lit lane in VV Puram.
+CR-2026094,Assault / Molestation Attempt,JP Nagar,JP Nagar Police Station,2026-08-08,14:37:00,Critical,12.90358,77.58719,Inappropriate conduct reported inside shared transit point in JP Nagar.
+CR-2026095,Street Harassment / Eve Teasing,Tilaknagar,Tilaknagar Police Station,2026-05-16,11:13:00,Critical,12.92875,77.5937,Bike-borne individuals snatching handbag near isolated alleyway in Tilaknagar.
+CR-2026096,Street Harassment / Eve Teasing,Girinagar,Girinagar Police Station,2026-11-01,16:44:00,Low,12.93838,77.53196,Harassing phone calls and unauthorized photo sharing in Girinagar.
+CR-2026097,Chain Snatching / Robbery,Tilaknagar,Tilaknagar Police Station,2026-04-30,17:43:00,High,12.93243,77.60253,Inappropriate conduct reported inside shared transit point in Tilaknagar.
+CR-2026098,Domestic Incident Alert,Siddapura,Siddapura Police Station,2026-04-26,17:34:00,Critical,12.93907,77.59672,Bike-borne individuals snatching handbag near isolated alleyway in Siddapura.
+CR-2026099,Street Harassment / Eve Teasing,VV Puram,VV Puram Police Station,2026-10-19,14:47:00,Low,12.9574,77.57415,Attempted bag-snatching near market intersection at dusk in VV Puram.
+CR-2026100,Chain Snatching / Robbery,Tilaknagar,Tilaknagar Police Station,2026-10-04,22:32:00,High,12.92641,77.59263,Unidentified person making offensive comments near bus stop in Tilaknagar.
+CR-2026101,Suspicious Following,JP Nagar,JP Nagar Police Station,2026-04-28,13:05:00,Medium,12.91277,77.5902,Inappropriate conduct reported inside shared transit point in JP Nagar.
+CR-2026102,Street Harassment / Eve Teasing,Wilson Garden,Wilson Garden Police Station,2026-10-23,19:17:00,Critical,12.93956,77.59859,Attempted bag-snatching near market intersection at dusk in Wilson Garden.
+CR-2026103,Suspicious Following,Girinagar,Girinagar Police Station,2026-08-12,14:37:00,Medium,12.94069,77.53838,Individual persistently following female student after evening classes in Girinagar.
+CR-2026104,Chain Snatching / Robbery,Chamarajpet,Chamarajpet Police Station,2026-03-24,15:06:00,Medium,12.95782,77.56881,Harassing phone calls and unauthorized photo sharing in Chamarajpet.
+CR-2026105,Assault / Molestation Attempt,Siddapura,Siddapura Police Station,2026-02-15,18:29:00,High,12.9344,77.58853,Aggressive eve-teasing reported by college commuters in Siddapura.
+CR-2026106,Domestic Incident Alert,Girinagar,Girinagar Police Station,2026-08-25,19:34:00,Critical,12.93759,77.53413,Suspicious group loitering in poorly lit parking area in Girinagar.
+CR-2026107,Domestic Incident Alert,Wilson Garden,Wilson Garden Police Station,2026-04-15,17:03:00,Medium,12.94274,77.58983,Harassing phone calls and unauthorized photo sharing in Wilson Garden.
+CR-2026108,Suspicious Following,Chamarajpet,Chamarajpet Police Station,2026-05-03,01:40:00,Medium,12.96314,77.56345,Unidentified person making offensive comments near bus stop in Chamarajpet.
+CR-2026109,Assault / Molestation Attempt,Girinagar,Girinagar Police Station,2026-02-28,23:58:00,Low,12.93826,77.53314,Bike-borne individuals snatching handbag near isolated alleyway in Girinagar.
+CR-2026110,Suspicious Following,Chamarajpet,Chamarajpet Police Station,2026-09-05,19:26:00,Medium,12.96692,77.56251,Motorcycle rider following pedestrian along poorly lit lane in Chamarajpet.
+CR-2026111,Assault / Molestation Attempt,Hanumanthnagar,Hanumanthnagar Police Station,2026-03-11,19:47:00,Low,12.9423,77.55507,Aggressive eve-teasing reported by college commuters in Hanumanthnagar.
+CR-2026112,Domestic Incident Alert,Banashankari,Banashankari Police Station,2026-06-02,21:18:00,Medium,12.91972,77.57462,Attempted bag-snatching near market intersection at dusk in Banashankari.
+CR-2026113,Assault / Molestation Attempt,Hanumanthnagar,Hanumanthnagar Police Station,2026-10-06,15:35:00,Medium,12.93548,77.56426,Verbal threats and intimidating behavior near metro station exit in Hanumanthnagar.
+CR-2026114,Stalking,Tilaknagar,Tilaknagar Police Station,2026-07-30,12:49:00,Medium,12.92011,77.60193,Aggressive eve-teasing reported by college commuters in Tilaknagar.
+CR-2026115,Suspicious Following,JP Nagar,JP Nagar Police Station,2026-09-11,19:09:00,High,12.91281,77.58027,Inappropriate conduct reported inside shared transit point in JP Nagar.
+CR-2026116,Domestic Incident Alert,Banashankari,Banashankari Police Station,2026-09-27,21:06:00,Low,12.92075,77.56671,Bike-borne individuals snatching handbag near isolated alleyway in Banashankari.
+CR-2026117,Domestic Incident Alert,JP Nagar,JP Nagar Police Station,2026-05-16,09:30:00,High,12.90404,77.5882,Individual persistently following female student after evening classes in JP Nagar.
+CR-2026118,Domestic Incident Alert,Banashankari,Banashankari Police Station,2026-09-07,18:20:00,High,12.92021,77.567,Individual persistently following female student after evening classes in Banashankari.
+CR-2026119,Suspicious Following,Shankarapuram,Shankarapuram Police Station,2026-02-16,14:14:00,High,12.95108,77.56238,Individual persistently following female student after evening classes in Shankarapuram.
+CR-2026120,Stalking,Chamarajpet,Chamarajpet Police Station,2026-06-16,21:02:00,High,12.96435,77.56321,Suspicious group loitering in poorly lit parking area in Chamarajpet.
+CR-2026121,Stalking,JP Nagar,JP Nagar Police Station,2026-04-03,17:43:00,Low,12.90168,77.57961,Aggressive eve-teasing reported by college commuters in JP Nagar.
+CR-2026122,Suspicious Following,Wilson Garden,Wilson Garden Police Station,2026-04-29,22:09:00,Low,12.94546,77.59156,Harassing phone calls and unauthorized photo sharing in Wilson Garden.
+CR-2026123,Street Harassment / Eve Teasing,Siddapura,Siddapura Police Station,2026-10-07,17:18:00,High,12.93221,77.59018,Suspicious group loitering in poorly lit parking area in Siddapura.
+CR-2026124,Chain Snatching / Robbery,Wilson Garden,Wilson Garden Police Station,2026-08-22,17:16:00,Medium,12.95083,77.59079,Aggressive eve-teasing reported by college commuters in Wilson Garden.
+CR-2026125,Street Harassment / Eve Teasing,Chamarajpet,Chamarajpet Police Station,2026-06-01,18:36:00,Low,12.9671,77.56323,Aggressive eve-teasing reported by college commuters in Chamarajpet.
+CR-2026126,Street Harassment / Eve Teasing,Jayanagar,Jayanagar Police Station,2026-01-26,19:47:00,Medium,12.93555,77.58683,Harassing phone calls and unauthorized photo sharing in Jayanagar.
+CR-2026127,Domestic Incident Alert,Kumaraswamy Layout,Kumaraswamy Layout Police Station,2026-04-08,20:14:00,Low,12.90669,77.56149,Bike-borne individuals snatching handbag near isolated alleyway in Kumaraswamy Layout.
+CR-2026128,Street Harassment / Eve Teasing,Siddapura,Siddapura Police Station,2026-08-14,19:19:00,Critical,12.93047,77.58911,Bike-borne individuals snatching handbag near isolated alleyway in Siddapura.
+CR-2026129,Chain Snatching / Robbery,VV Puram,VV Puram Police Station,2026-03-09,17:12:00,Medium,12.95551,77.58027,Suspicious group loitering in poorly lit parking area in VV Puram.
+CR-2026130,Cyber Harassment & Threat,Girinagar,Girinagar Police Station,2026-09-04,21:16:00,Critical,12.94534,77.53563,Suspicious group loitering in poorly lit parking area in Girinagar.
