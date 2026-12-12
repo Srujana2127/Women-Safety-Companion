@@ -1,6 +1,6 @@
 # 🛡️ Women Safety Companion - Web Application
 
-An advanced, full-stack personal safety platform developed based on the **B.M.S. College of Engineering (BMSCE)** AAT Project Report by **G. Srujana (1BM23IS089)**, **Gargi B R (1BM23IS093)**, and **Harshita K.S (1BM22IS103)** under the Department of Information Science and Engineering.
+An advanced, full-stack personal safety platform developed based on the **B.M.S. College of Engineering (BMSCE)** AAT Project Report by **G. Srujana (1BM23IS089)** under the Department of Information Science and Engineering.
 
 ---
 
